@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+*.log
+
+# A consulta pela interface usa CSV e JSON; os modelos ficam no Cloud Storage.
+*.joblib

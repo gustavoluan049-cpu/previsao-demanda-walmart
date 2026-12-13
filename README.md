@@ -10,7 +10,7 @@ Estimar as vendas semanais do Walmart por loja e departamento, comparando quatro
 ## Execução de referência
 
 - Identificador: `20261119T204230Z_9e2aa0af`.
-- Notebook executado analisado: `analise_dataset_google_cloud(1).ipynb`.
+- Notebook principal: [`notebook/analise_dataset_google_cloud.ipynb`](notebook/analise_dataset_google_cloud.ipynb), com código e saídas preservados e três células Markdown revisadas em 13/12/2026.
 - Cópia final exportada pelo notebook: `analise_dataset_google_cloud_final.ipynb`.
 - Python: `3.12.16`; scikit-learn: `1.8.0`.
 - Modelo escolhido: ExtraTrees, pelo menor WMAE de validação entre os quatro candidatos.
@@ -25,7 +25,7 @@ Preservar a estrutura do projeto com as pastas `dados`, `notebook`, `interface` 
 | Local | Conteúdo |
 | --- | --- |
 | `notebook/` | Notebook final executado; notebooks anteriores podem ser identificados como versões históricas. |
-| `interface/` | `app.py`, `iniciar_interface.py`, `config_execucao.json`, `requirements_interface.txt` e configuração `.streamlit/config.toml`. |
+| `interface/` | `app.py`, `executar_local.py`, `iniciar_interface.py`, `config_execucao.json`, `requirements_interface.txt` e configuração `.streamlit/config.toml`. |
 | `resultados_cloud/20261119T204230Z_9e2aa0af/` | `comparacao_validacao.csv`, `metricas_teste.csv`, `previsoes_teste.csv`, `previsoes_proxima_semana.csv`, `registro_execucao.json` e `requirements_cloud.txt`. |
 | `dados/` | Calendário `features.csv`, quando sua redistribuição for permitida; caso contrário, instruções para obtenção na fonte. |
 
@@ -103,19 +103,35 @@ Foram previstas 2.959 combinações ativas na última semana histórica. Para lo
 
 ## Consultar a interface sem repetir o treinamento
 
-A aplicação está em `interface/app.py` e consulta quatro CSV e `registro_execucao.json`. O caminho é definido por `pasta_resultados` em `interface/config_execucao.json`. Para uma cópia em outro computador, ajustar esse caminho para a pasta dos resultados preservados. A variável de ambiente `TCC_CONFIG_PATH` pode apontar para outro arquivo de configuração.
+Os CSV e o registro JSON da execução estão em `resultados_cloud/20261119T204230Z_9e2aa0af/`. A consulta desses resultados é local e não exige conta nem credenciais do Google Cloud.
 
-Depois de instalar as dependências preservadas da interface, executar na raiz do projeto:
+Utilize Python 3.12. O ambiente original registrou Python 3.12.16; as versões dos pacotes estão preservadas nos arquivos de dependências. Depois de baixar ou clonar este repositório, abra um terminal na sua pasta principal.
 
-```bash
-python -m streamlit run interface/app.py
+No Windows, com o inicializador `py` instalado:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r interface\requirements_interface.txt
+.\.venv\Scripts\python.exe interface\executar_local.py --verificar
+.\.venv\Scripts\python.exe interface\executar_local.py
 ```
 
-A configuração de acesso do Cloud Shell é específica da sessão dos autores. Para acesso local, revisar a lista de hosts e origens permitidos no arquivo de configuração aplicável, usando localhost. A consulta local de resultados existentes não exige credenciais do Google Cloud.
+No Linux ou macOS, com Python 3.12 instalado:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r interface/requirements_interface.txt
+.venv/bin/python interface/executar_local.py --verificar
+.venv/bin/python interface/executar_local.py
+```
+
+Abra `http://127.0.0.1:8501` e mantenha o terminal aberto. Encerre com Ctrl+C.
+
+`executar_local.py` é um auxiliar acrescentado para a distribuição à banca. Ele verifica os arquivos, cria uma configuração temporária com o caminho absoluto da cópia local e a informa ao `app.py` pela variável `TCC_CONFIG_PATH`. O código original da aplicação e a configuração histórica da VM são preservados. O auxiliar não acessa os serviços Google Cloud nem treina modelos.
 
 As quatro abas são Próxima semana, Histórico, Modelos e Execução. Os filtros consultam registros existentes; a seleção de modelo exibe suas métricas de validação. As previsões históricas e futuras disponíveis são do ExtraTrees selecionado. O gráfico da interface usa o histórico disponível no período de teste, de até 12 semanas. A demonstração gráfica do próprio notebook utiliza uma janela de 16 semanas.
 
-Para reabrir na instância dos autores com Cloud Shell, consultar o guia emitido por `iniciar_interface.py --guia`. Esse fluxo utiliza SSH, a porta 8501 e uma origem HTTPS da sessão atual, com CORS e proteção XSRF habilitados.
+Para reabrir na instância dos autores com Cloud Shell, consultar `interface/GUIA_REABERTURA.txt` ou o guia emitido por `iniciar_interface.py --guia`. Esse procedimento histórico utiliza SSH, a porta 8501 e uma origem HTTPS da sessão atual, com CORS e proteção XSRF habilitados. `interface/.streamlit/config.toml` preserva a origem histórica; o iniciador do Cloud Shell atualiza a origem quando necessário. O auxiliar local é executado a partir da raiz do projeto e usa acesso por localhost.
 
 ## Rastreabilidade e limitações
 
@@ -124,3 +140,7 @@ Os artefatos foram preservados sob `experimentos/20261119T204230Z_9e2aa0af/`, co
 A avaliação é retrospectiva: o teste já havia sido consultado durante o desenvolvimento. As previsões no teste são de um passo à frente, com histórico real anterior atualizado; não constituem uma previsão de 12 semanas produzida a partir de uma única origem. Não foram calculados intervalos de previsão. Os resultados não representam previsões para o ano de 2026.
 
 Antes da entrega, identificar o commit ou a tag correspondente à monografia e verificar o acesso da banca ao repositório. Para visibilidade privada, os avaliadores precisam de acesso concedido; para visibilidade pública, conferir a leitura sem sessão autenticada. Não incluir senhas, tokens ou chaves privadas nos arquivos publicados.
+
+## Conferência dos artefatos disponibilizados
+
+O manifesto [`docs/artefatos_execucao.json`](docs/artefatos_execucao.json) registra os objetos de origem no Cloud Storage, os caminhos de destino, os tamanhos e os SHA-256 de 13 arquivos recuperados da execução final. As previsões de teste foram conferidas em 35.563 registros; as previsões futuras, em 2.959 combinações. MAE, RMSE e WMAE foram recalculados a partir dos CSV e conferem com o registro histórico, sem novo treinamento. O arquivo `modelos_treinados.joblib` permanece no Cloud Storage e pode ser recriado pelo notebook; não é necessário para consultar os resultados na interface.
