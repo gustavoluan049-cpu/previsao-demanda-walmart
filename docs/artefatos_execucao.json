@@ -1,0 +1,95 @@
+{
+  "execucao_id": "20261119T204230Z_9e2aa0af",
+  "origem": "gs://tcc-previsao-demanda-storage/experimentos/20261119T204230Z_9e2aa0af/",
+  "arquivos": [
+    {
+      "objeto": "resultados/comparacao_validacao.csv",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/comparacao_validacao.csv",
+      "bytes": 624,
+      "sha256": "90ea74e20572bed07cacc8446fe5ec4e7590aaff034896c003ee955dfa6c66c7"
+    },
+    {
+      "objeto": "resultados/metricas_teste.csv",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/metricas_teste.csv",
+      "bytes": 232,
+      "sha256": "a3474ca92b12016e18e104587752a455d659fed72d7a4a0575d5c2444b35ce01"
+    },
+    {
+      "objeto": "resultados/previsoes_teste.csv",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/previsoes_teste.csv",
+      "bytes": 2395984,
+      "sha256": "8a6ccaf30d9f83e65a2ea832f3315f97cb2257d8e4a633d66d4c373490fecf7e"
+    },
+    {
+      "objeto": "resultados/registro_execucao.json",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/registro_execucao.json",
+      "bytes": 2868,
+      "sha256": "86384556aa93941bfc1e47dc714063990581f8389ab9ee95e9c1f2f2616ea284"
+    },
+    {
+      "objeto": "resultados/previsoes_proxima_semana.csv",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/previsoes_proxima_semana.csv",
+      "bytes": 186648,
+      "sha256": "65774064ce25bdd92c35c91ccf9fcd12941bbc63c19fa44b0f561a7cf4a7d9aa"
+    },
+    {
+      "objeto": "resultados/previsao_loja_1_depto_12.csv",
+      "arquivo_repositorio": "resultados_cloud/20261119T204230Z_9e2aa0af/previsao_loja_1_depto_12.csv",
+      "bytes": 126,
+      "sha256": "8ff8d4a81f233de8c95f9aca328b80bf2c258bb0e1d52072224276082cc8be40"
+    },
+    {
+      "objeto": "interface/app.py",
+      "arquivo_repositorio": "interface/app.py",
+      "bytes": 10910,
+      "sha256": "cd6fee9ca26af8eb6ecdc53d0264145b2d6fe1c5810d4963515be86521a7b95e"
+    },
+    {
+      "objeto": "interface/iniciar_interface.py",
+      "arquivo_repositorio": "interface/iniciar_interface.py",
+      "bytes": 8911,
+      "sha256": "3801a4bda68e8af6ea160785150b55d9774a74a97e7d33fce633cf25aecfba09"
+    },
+    {
+      "objeto": "interface/config_execucao.json",
+      "arquivo_repositorio": "interface/config_execucao.json",
+      "bytes": 433,
+      "sha256": "fdfe48ffc392880400e6c0b6bdbd67ab5675bb3120275fc374c11f79025a938c"
+    },
+    {
+      "objeto": "interface/requirements_interface.txt",
+      "arquivo_repositorio": "interface/requirements_interface.txt",
+      "bytes": 225,
+      "sha256": "8fdca2643e5075c9294e7694eb86862ce3e02611f516d5fc47f80a8c115c85f6"
+    },
+    {
+      "objeto": "interface/GUIA_REABERTURA.txt",
+      "arquivo_repositorio": "interface/GUIA_REABERTURA.txt",
+      "bytes": 2202,
+      "sha256": "ed468b21b4ba4fb0204b5d9f3d996a89295d732bcb71b52255e77d4778045711"
+    },
+    {
+      "objeto": "interface/.streamlit/config.toml",
+      "arquivo_repositorio": "interface/.streamlit/config.toml",
+      "bytes": 287,
+      "sha256": "97b0a4e3ae1dfe7fc1612c5a45d437c83f020a9800458eafb1c7619b2b264da2"
+    },
+    {
+      "objeto": "codigo/requirements_cloud.txt",
+      "arquivo_repositorio": "requirements_cloud.txt",
+      "bytes": 207,
+      "sha256": "1dc5744c0f597cc0e27f43be6dd654c7f3b6844d9d588527e2e8d9af275dcc1d"
+    }
+  ],
+  "verificacao": {
+    "registros_teste": 35563,
+    "registros_futuros": 2959,
+    "metricas_recalculadas_sem_treinamento": {
+      "MAE": 1210.6464036704388,
+      "RMSE": 2460.66808085188,
+      "WMAE": 1273.2231268324972
+    },
+    "modelo": "ExtraTrees",
+    "copias_identicas_aos_downloads": true
+  }
+}
