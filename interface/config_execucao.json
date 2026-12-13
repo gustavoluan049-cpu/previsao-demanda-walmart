@@ -1,0 +1,8 @@
+{
+  "projeto": "tcc-previsao-demanda",
+  "bucket": "tcc-previsao-demanda-storage",
+  "execucao_id": "20261119T204230Z_9e2aa0af",
+  "pasta_resultados": "/home/jupyter/tcc_cloud/previsao-demanda-walmart-main/resultados_cloud/20261119T204230Z_9e2aa0af",
+  "arquivo_modelos": "/home/jupyter/tcc_cloud/previsao-demanda-walmart-main/resultados_cloud/20261119T204230Z_9e2aa0af/modelos_treinados.joblib",
+  "modelo_escolhido": "ExtraTrees"
+}

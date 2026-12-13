@@ -1,0 +1,34 @@
+REABRIR O TCC SEM TREINAR NOVAMENTE
+
+1. No Workbench, inicie instance-20261118-112418.
+2. Abra o Cloud Shell e obtenha o endereço da prévia desta sessão:
+   printf 'https://8501-%s\n' "$WEB_HOST"
+   Copie o endereço exibido.
+3. No mesmo Cloud Shell, conecte à instância com o túnel:
+   gcloud compute ssh instance-20261118-112418 --project=tcc-previsao-demanda --zone=southamerica-east1-a -- -4 -L 8501:localhost:8501 -o ExitOnForwardFailure=yes
+4. No terminal conectado à instância, execute (substitua URL_COPIADA):
+   sudo -u jupyter /opt/micromamba/bin/python3 /home/jupyter/tcc_cloud/previsao-demanda-walmart-main/interface/iniciar_interface.py --origem "URL_COPIADA"
+5. Mantenha o terminal conectado. Use Web Preview > Alterar porta > 8501.
+6. A interface consulta os resultados já gerados. Não é necessário executar
+   o notebook de treinamento nem abrir o Jupyter para consultar a interface.
+7. Ao terminar, pressione Ctrl+C no terminal que executa a interface.
+   Salve qualquer notebook aberto e pare a instância pelo Workbench.
+   Fechar abas não desliga a VM; parar a VM não elimina custos de armazenamento.
+
+Se a sessão do Cloud Shell mudar, repita o passo 2. O iniciador atualiza
+somente a origem específica permitida, mantém CORS/XSRF e faz backup da
+configuração anterior. O acesso por Web Preview é vinculado à conta do usuário;
+este fluxo não fornece um link público permanente.
+
+Para apenas verificar arquivos e dependências sem iniciar:
+   sudo -u jupyter /opt/micromamba/bin/python3 /home/jupyter/tcc_cloud/previsao-demanda-walmart-main/interface/iniciar_interface.py --origem "URL_COPIADA" --verificar
+
+RESULTADOS E LIMITES
+Execução: 20261119T204230Z_9e2aa0af.
+Fonte histórica: tcc-previsao-demanda.walmart_dataset.walmart_integrado.
+Bucket: gs://tcc-previsao-demanda-storage/experimentos/20261119T204230Z_9e2aa0af/
+A interface consulta previsões de uma semana, para 02/11/2012, e o teste histórico.
+A seleção de modelos consulta métricas de validação. A previsão final é ExtraTrees.
+As métricas finais são retrospectivas; o teste já foi consultado anteriormente.
+As vendas são valores monetários da base, não quantidades de produtos.
+
